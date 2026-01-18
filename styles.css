@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: 400px;
+    width: 100%;
+}
+
+.display {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    color: white;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.history {
+    font-size: 14px;
+    color: #888;
+    min-height: 20px;
+    word-wrap: break-word;
+}
+
+.current {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    word-wrap: break-word;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.number {
+    background: linear-gradient(145deg, #f0f0f0, #d0d0d0);
+    color: #333;
+}
+
+.number:hover {
+    background: linear-gradient(145deg, #e0e0e0, #c0c0c0);
+}
+
+.operator {
+    background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+    color: white;
+}
+
+.operator:hover {
+    background: linear-gradient(145deg, #ff5252, #e53935);
+}
+
+.operator.active {
+    background: linear-gradient(145deg, #4ecdc4, #44a08d);
+}
+
+.function {
+    background: linear-gradient(145deg, #74b9ff, #0984e3);
+    color: white;
+}
+
+.function:hover {
+    background: linear-gradient(145deg, #6c5ce7, #5f3dc4);
+}
+
+.scientific {
+    background: linear-gradient(145deg, #a29bfe, #6c5ce7);
+    color: white;
+    font-size: 14px;
+}
+
+.scientific:hover {
+    background: linear-gradient(145deg, #fd79a8, #e84393);
+}
+
+.equals {
+    background: linear-gradient(145deg, #00b894, #00a085);
+    color: white;
+    grid-column: span 1;
+}
+
+.equals:hover {
+    background: linear-gradient(145deg, #00cec9, #00b894);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    .btn {
+        height: 50px;
+        font-size: 16px;
+    }
+    
+    .scientific {
+        font-size: 12px;
+    }
+    
+    .current {
+        font-size: 24px;
+    }
+    
+    .history {
+        font-size: 12px;
+    }
+}
+
+/* Animation for button press */
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.btn:active {
+    animation: buttonPress 0.1s ease;
+}
+
+/* Error state */
+.error {
+    color: #ff6b6b !important;
+}
+
+/* Special styling for wide buttons */
+.btn.wide {
+    grid-column: span 2;
+}

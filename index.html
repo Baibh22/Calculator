@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="history" id="history"></div>
+            <div class="current" id="current">0</div>
+        </div>
+        
+        <div class="buttons">
+            <!-- Row 1: Memory and Clear functions -->
+            <button class="btn function" onclick="clearAll()">C</button>
+            <button class="btn function" onclick="clearEntry()">CE</button>
+            <button class="btn function" onclick="backspace()">⌫</button>
+            <button class="btn operator" onclick="appendOperator('/')" data-operator="/">÷</button>
+            
+            <!-- Row 2: Scientific functions -->
+            <button class="btn scientific" onclick="calculateFunction('sin')">sin</button>
+            <button class="btn scientific" onclick="calculateFunction('cos')">cos</button>
+            <button class="btn scientific" onclick="calculateFunction('tan')">tan</button>
+            <button class="btn operator" onclick="appendOperator('*')" data-operator="*">×</button>
+            
+            <!-- Row 3: More scientific functions -->
+            <button class="btn scientific" onclick="calculateFunction('log')">log</button>
+            <button class="btn scientific" onclick="calculateFunction('ln')">ln</button>
+            <button class="btn scientific" onclick="appendOperator('^')" data-operator="^">x^y</button>
+            <button class="btn operator" onclick="appendOperator('-')" data-operator="-">−</button>
+            
+            <!-- Row 4: Numbers and functions -->
+            <button class="btn scientific" onclick="calculateFunction('sqrt')">√</button>
+            <button class="btn number" onclick="appendNumber('7')">7</button>
+            <button class="btn number" onclick="appendNumber('8')">8</button>
+            <button class="btn number" onclick="appendNumber('9')">9</button>
+            
+            <!-- Row 5: More functions and numbers -->
+            <button class="btn scientific" onclick="appendConstant('pi')">π</button>
+            <button class="btn number" onclick="appendNumber('4')">4</button>
+            <button class="btn number" onclick="appendNumber('5')">5</button>
+            <button class="btn number" onclick="appendNumber('6')">6</button>
+            
+            <!-- Row 6: Constants and numbers -->
+            <button class="btn scientific" onclick="appendConstant('e')">e</button>
+            <button class="btn number" onclick="appendNumber('1')">1</button>
+            <button class="btn number" onclick="appendNumber('2')">2</button>
+            <button class="btn number" onclick="appendNumber('3')">3</button>
+            
+            <!-- Row 7: Special functions -->
+            <button class="btn scientific" onclick="calculateFunction('factorial')">x!</button>
+            <button class="btn number" onclick="appendNumber('0')">0</button>
+            <button class="btn number" onclick="appendNumber('.')">.</button>
+            <button class="btn operator" onclick="appendOperator('+')" data-operator="+">+</button>
+            
+            <!-- Row 8: Parentheses and equals -->
+            <button class="btn function" onclick="appendOperator('(')">(</button>
+            <button class="btn function" onclick="appendOperator(')')">)</button>
+            <button class="btn function" onclick="toggleSign()">±</button>
+            <button class="btn equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
